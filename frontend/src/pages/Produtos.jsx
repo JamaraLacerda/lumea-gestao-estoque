@@ -3,6 +3,19 @@ import { useEffect, useState } from 'react';
 
 const API = 'http://localhost:3000';
 
+const categorias = [
+  'Acessórios',
+  'Colecionáveis',
+  'Decoração',
+  'Utilidades',
+  'Papelaria',
+  'Pelúcias',
+  'Presentes',
+  'Eletrônicos',
+  'Alimentos',
+  'Vestuário'
+];
+
 const formularioInicial = {
   nome: '',
   descricao: '',
@@ -432,17 +445,55 @@ function Produtos() {
                   value={formulario.codigo_barras}
                   onChange={alterarCampo}
                 />
-              </label>
-
+              </label>                    
               <label>
                 Categoria
-                <input
-                  name="categoria"
-                  placeholder="Ex.: Colecionáveis"
-                  value={formulario.categoria}
-                  onChange={alterarCampo}
+                <select
+                  value={
+                    categorias.includes(formulario.categoria)
+                      ? formulario.categoria
+                      : formulario.categoria
+                        ? 'Outro'
+                        : ''
+                  }
+                  onChange={(e) =>
+                    setFormulario((anterior) => ({
+                      ...anterior,
+                      categoria: e.target.value
+                    }))
+                  }
                   required
-                />
+                >
+                  <option value="">Selecione uma categoria</option>
+
+                  {categorias.map((categoria) => (
+                    <option key={categoria} value={categoria}>
+                      {categoria}
+                    </option>
+                  ))}
+
+                  <option value="Outro">Outro</option>
+                </select>
+
+                {formulario.categoria &&
+                  !categorias.includes(formulario.categoria) && (
+                    <input
+                      name="categoria"
+                      placeholder="Especifique a categoria"
+                      value={
+                        formulario.categoria === 'Outro'
+                          ? ''
+                          : formulario.categoria
+                      }
+                      onChange={(e) =>
+                        setFormulario((anterior) => ({
+                          ...anterior,
+                          categoria: e.target.value || 'Outro'
+                        }))
+                      }
+                      required
+                    />
+                  )}
               </label>
 
               <label>
